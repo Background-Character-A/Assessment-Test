@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kitchen Admin — Umay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="Umay home">
+        <span class="brand-mark" aria-hidden="true">U</span>
+        <span class="brand-name">Umay</span>
+        <span class="brand-tag">Kitchen admin</span>
+      </a>
+      <nav class="topbar-actions" aria-label="Site">
+        <a class="toplink" href="index.html">Ordering page</a>
+        <span class="toplink current" aria-current="page">Admin</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="admin">
+    <header class="admin-head">
+      <div>
+        <p class="hero-kicker">Kitchen</p>
+        <h1 class="admin-title">Submitted orders</h1>
+        <p class="admin-sub" id="adminSub">Loading&hellip;</p>
+      </div>
+      <button class="admin-refresh" id="refreshBtn">Refresh</button>
+    </header>
+
+    <div class="admin-ticket" id="ordersWrap" aria-live="polite"></div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

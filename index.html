@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Umay — Filipino Kitchen, Order Ahead</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#" aria-label="Umay home">
+        <span class="brand-mark" aria-hidden="true">U</span>
+        <span class="brand-name">Umay</span>
+        <span class="brand-tag">Filipino kitchen</span>
+      </a>
+      <button class="cart-btn" id="cartBtn" aria-haspopup="dialog" aria-controls="cartPanel">
+        <svg class="cart-btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 7h12l-1.3 11.2a2 2 0 0 1-2 1.8H9.3a2 2 0 0 1-2-1.8L6 7Z"/>
+          <path d="M9 10V6a3 3 0 0 1 6 0v4"/>
+        </svg>
+        <span class="cart-btn-label">Cart</span>
+        <span class="cart-badge" id="cartBadge" hidden>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="hero-kicker">Lutong-bahay, ready when you are</p>
+      <h1 class="hero-title">Sarsa, sabaw,<br>at <em>sariwa.</em></h1>
+      <p class="hero-sub">Home-style Filipino cooking from our kitchen to your table. Order ahead, pick up in about twenty minutes.</p>
+      <a class="hero-cta" href="#menu">Browse the menu</a>
+    </section>
+
+    <section class="menu" id="menu">
+      <div class="menu-head">
+        <h2 class="menu-title">The Menu</h2>
+        <div class="chips" id="chips" role="group" aria-label="Filter menu by category"></div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+  </main>
+
+  <div class="backdrop" id="backdrop" hidden></div>
+
+  <aside class="cart" id="cartPanel" role="dialog" aria-modal="true" aria-label="Your order" aria-hidden="true">
+    <div class="cart-inner">
+      <header class="cart-head">
+        <h2 class="cart-title">Your order</h2>
+        <button class="icon-btn" id="cartClose" aria-label="Close cart">&#10005;</button>
+      </header>
+
+      <div class="cart-body" id="cartBody"></div>
+
+      <footer class="cart-foot" id="cartFoot" hidden>
+        <div class="cart-total">
+          <span class="cart-total-label">Total</span>
+          <span class="cart-total-value" id="cartTotal">&#8369;0</span>
+        </div>
+        <p class="cart-note">Pickup in about 20 minutes</p>
+        <button class="checkout-btn" id="checkoutBtn">Review order &#8594;</button>
+      </footer>
+    </div>
+  </aside>
+
+  <div class="bar" id="bar" hidden>
+    <div class="bar-total" id="barTotal"><strong id="barCount">0 items</strong><span id="barAmount">&#8369;0</span></div>
+    <button class="bar-btn" id="barBtn">View order</button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <footer class="site-foot">
+    <div class="qr-card" aria-label="Scan to order">
+      <div class="qr-canvas-wrap">
+        <div id="qrWrap" aria-hidden="true"></div>
+      </div>
+      <div class="qr-info">
+        <h2 class="qr-title">Scan to order</h2>
+        <p class="qr-sub">Print this code, put it on the table — customers scan it straight into the menu.</p>
+        <p class="qr-url" id="qrUrl"></p>
+        <div class="qr-actions">
+          <button class="add" id="qrDownload">Download PNG</button>
+          <button class="qr-print" id="qrPrint">Print</button>
+        </div>
+      </div>
+    </div>
+    <p class="foot-admin"><a href="admin.html">Kitchen admin</a> &middot; Umay Filipino Kitchen</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/qr.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
